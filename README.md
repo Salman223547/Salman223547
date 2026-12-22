@@ -1,26 +1,23 @@
 # Salman Houssein
 
-I study software engineering at the University of Ottawa. I’m looking for a **backend or full-stack co-op from May to August 2027**.
+I’m a University of Ottawa student looking for a **backend or full-stack co-op from May to August 2027**. I speak English and French. [Let’s connect on LinkedIn](https://www.linkedin.com/in/salman-houssein-89ab7344b/).
 
-[Connect with me on LinkedIn](https://www.linkedin.com/in/salman-houssein-89ab7344b/)
+## Two projects, one school
 
-## Projects I’m planning
+[**Guichet**](https://github.com/Salman223547/guichet) handles appointment bookings for a fictional school. [**Vigie**](https://github.com/Salman223547/vigie) watches Guichet and shows when the service needs attention. Both run locally with Node.js 24 and embedded PostgreSQL.
 
-I’m interested in two ways a web app can fail. It can accept two incompatible requests, or it can stop answering altogether. I plan to explore both with TypeScript, Node.js and PostgreSQL.
-
-### Guichet · School appointment booking
-
-Two parents open the same calendar and choose the same appointment. Even if both see an available slot, only one should receive a confirmation.
-
-For this bilingual school booking site, I plan to enforce that rule in PostgreSQL. The key is to prevent overlapping appointments **for the same staff member** while allowing different staff members to meet families at the same time.
-
-### Vigie · Uptime monitoring
-
-A single timeout doesn’t always mean a site is down. I plan to monitor Guichet once a minute and test a rule that opens an incident after three consecutive failures.
-
-| Check sequence | Expected result |
+| Question | What the local tests showed |
 | --- | --- |
-| Two failures, then a success | No alert |
-| Three failures | Open one incident |
-| Another failure during the same incident | No duplicate alert |
-| First success after the incident | Send one recovery notice |
+| What if two families book the same time? | Of 32 simultaneous requests for one slot, one succeeded and 31 returned HTTP 409. |
+| What happens when Ottawa changes clocks? | Guichet checked the UTC conversions across both 2027 transitions. |
+| Does a brief outage trigger an alert? | Vigie waits for three consecutive failures. Five simulated outages produced five incidents and five recoveries, without duplicate alerts. |
+
+Start with the [booking tests](https://github.com/Salman223547/guichet/blob/main/test.ts) or the [outage drills](https://github.com/Salman223547/vigie/blob/main/test.ts). The repositories include local setup instructions and eight tests each.
+
+## What I’m learning
+
+My coursework includes Python, discrete structures and digital systems. My web projects use TypeScript, React, Next.js, Fastify and SQL. I’m especially interested in the connections between database rules, API behaviour and the experience of the person using an app.
+
+## Beyond the code
+
+I captained my high school basketball team at De La Salle and helped organize community events in Ottawa. I also love soccer. One sports software problem I’d like to explore is how to correct a live score when a goal is overturned or a three-pointer becomes a two.
